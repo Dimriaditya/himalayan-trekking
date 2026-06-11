@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himalayan Adventures | Premium Trekking Agency</title>
+    <!-- Icons Link -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
+        body { color: #2c3e50; line-height: 1.6; background-color: #fcfcfc; }
+        
+        /* Layout Header */
+        header { background: #111e29; color: white; padding: 25px 20px; text-align: center; border-bottom: 3px solid #e67e22; }
+        header h1 { font-size: 2.6rem; color: #fff; }
+        header p { font-size: 1.1rem; color: #f1c40f; margin-top: 5px; }
+        nav { background: #1a2a3a; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        nav a { color: white; margin: 0 20px; text-decoration: none; font-weight: bold; font-size: 1.05rem; }
+        nav a:hover { color: #e67e22; }
+        
+        /* Main Banner */
+        .hero { background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://unsplash.com') center/cover no-repeat; height: 70vh; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
+        .hero h2 { font-size: 3.8rem; margin-bottom: 15px; text-transform: uppercase; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.4rem; max-width: 700px; }
+        .hero-btn { margin-top: 25px; background: #e67e22; color: white; padding: 14px 28px; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 1.1rem; display: inline-block; }
+        .hero-btn:hover { background: #d35400; }
+
+        .container { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        .section-title { text-align: center; margin-bottom: 50px; color: #111e29; font-size: 2.4rem; font-weight: 700; text-transform: uppercase; }
+        .section-title::after { content: ''; display: block; width: 70px; height: 4px; background: #e67e22; margin: 12px auto 0; }
+        
+        /* Features Section */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: center; }
+        .feature-card { background: white; padding: 30px 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 4px solid #1a2a3a; }
+        .feature-card i { font-size: 2.5rem; color: #e67e22; margin-bottom: 15px; }
+        .feature-card h4 { font-size: 1.3rem; margin-bottom: 10px; }
+        
+        /* Cards Layout */
+        .treks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 35px; }
+        .trek-card { border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.07); background: white; border: 1px solid #eee; }
+        .trek-img { width: 100%; height: 240px; object-fit: cover; }
+        .trek-info { padding: 25px; }
+        .trek-info h3 { margin-bottom: 12px; color: #111e29; font-size: 1.5rem; }
+        .trek-info p { color: #555; font-size: 0.95rem; margin-bottom: 20px; height: 60px; overflow: hidden; }
+        .price { font-size: 1.4rem; color: #c0392b; font-weight: 700; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee; padding-top: 15px; }
+        .book-btn { background: #1a2a3a; color: white; padding: 10px 20px; text-decoration: none; font-size: 0.95rem; border-radius: 5px; font-weight: bold; }
+        .book-btn:hover { background: #e67e22; }
+
+        /* Inclusion Section */
+        .inclusions-bg { background: #111e29; color: white; padding: 60px 0; margin: 60px 0; }
+        .inc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .inc-item { display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 6px; }
+        .inc-item i { color: #2ecc71; font-size: 1.5rem; }
+
+        /* Layout Form */
+        .booking-section { background: white; padding: 45px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid #eef2f5; }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        @media (max-width: 768px) { form { grid-template-columns: 1fr; } }
+        label { font-weight: 600; margin-bottom: 8px; display: block; color: #34495e; }
+        input, select { width: 100%; padding: 12px 15px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; background: #fbfcfc; }
+        input:focus, select:focus { border-color: #e67e22; background: #fff; outline: none; }
+        .full-width { grid-column: span 2; }
+        @media (max-width: 768px) { .full-width { grid-column: span 1; } }
+        .note { margin-bottom: 20px; font-weight: 600; color: #e67e22; font-size: 0.95rem; }
+        .submit-btn { background: #27ae60; color: white; padding: 16px; border: none; border-radius: 6px; font-size: 1.2rem; cursor: pointer; font-weight: bold; width: 100%; }
+        .submit-btn:hover { background: #219150; }
+
+        /* Floating Contact Element */
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white; border-radius: 50px; text-align: center; font-size: 30px; box-shadow: 2px 4px 15px rgba(0,0,0,0.3); z-index: 9999; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; text-decoration: none; }
+        .whatsapp-float:hover { background-color: #20ba5a; }
+        .whatsapp-tooltip { position: fixed; bottom: 42px; right: 100px; background: #111e29; color: white; padding: 6px 12px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; z-index: 9999; }
+
+        footer { background: #111e29; color: #a0aab2; text-align: center; padding: 30px; font-size: 0.95rem; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <!-- Chat Link -->
+    <div class="whatsapp-tooltip">Contact CEO Directly</div>
+    <a href="https://wa.me"7017871586 class="whatsapp-float" target="_blank">
+
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header>
+        <h1>HIMALAYAN ADVENTURES</h1>
+        <p>Premium & Certified Trekking Agency in Uttarakhand</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#why-us">Why Choose Us</a>
+        <a href="#treks">Trek Packages</a>
+        <a href="#inclusions">Inclusions</a>
+        <a href="#book">Book Your Trip</a>
+    </nav>
+
+    <div class="hero">
+        <h2>Explore The Wild Himalayas</h2>
+        <p>Unforgettable Himalayan experiences with professional local guides, top-notch safety standards, and customized itineraries.</p>
+        <a href="#treks" class="hero-btn">View Packages</a>
+    </div>
+
+    <!-- Company Badges -->
+    <div class="container" id="why-us">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-id-badge"></i>
+                <h4>Certified Local Guides</h4>
+                <p>All our trek leaders are certified in mountaineering and first-aid safety protocols.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Safety First Approach</h4>
+                <p>We carry professional medical kits, oxygen cylinders, and pulse oximeters on every trek.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-utensils"></i>
+                <h4>Hygienic & Warm Meals</h4>
+                <p>Freshly cooked nutritious vegetarian meals to keep your energy levels high in cold weather.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Items Grid -->
+    <div class="container" id="treks">
+        <h2 class="section-title">Popular Trekking Packages</h2>
+        <div class="treks-grid">
+            
+            <!-- Item 1 -->
+            <div class="trek-card">
+                <img src="https://unsplash.com" alt="Kedarkantha Trek" class="trek-img">
+                <div class="trek-info">
+                    <h3>Kedarkantha Trek</h3>
+                    <p>Famous winter snow trek offering unmatched 360-degree views of majestic Himalayan peaks from the summit.</p>
+                    <div class="price">
+                        <span>₹5,999 <small style="font-size:0.8rem; color:#888; font-weight:normal;">/ Person</small></span>
+                        <a href="#book" class="book-btn">Select Trek</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="trek-card">
+                <img src="https://unsplash.com" alt="Har Ki Dun Trek" class="trek-img">
+                <div class="trek-info">
+                    <h3>Har Ki Dun Trek</h3>
+                    <p>A glorious valley trek steeped in history, ancient wooden architecture, and outstanding alpine biodiversity.</p>
+                    <div class="price">
+                        <span>₹8,500 <small style="font-size:0.8rem; color:#888; font-weight:normal;">/ Person</small></span>
+                        <a href="#book" class="book-btn">Select Trek</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="trek-card">
+                <img src="https://unsplash.com" alt="Juda Ka Tal Trek" class="trek-img">
+                <div class="trek-info">
+                    <h3>Juda Ka Tal</h3>
